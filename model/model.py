@@ -86,5 +86,7 @@ class Model:
                 maggiori += 1
         #se è =, non lo conto
 
+        return minori, maggiori
+
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO

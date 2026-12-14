@@ -10,7 +10,7 @@ class Controller:
 
     def handle_grafo(self, e):
         """Callback per il pulsante 'Crea Grafo'."""
-        if getattr(self._model, "G", None) is None:
+        if getattr(self._model, "graph", None) is None:
             return
 
         try:
@@ -36,7 +36,7 @@ class Controller:
 
     def handle_conta_archi(self, e):
         """Callback per il pulsante 'Conta Archi'."""
-        if getattr(self._model, "G", None) is None:
+        if getattr(self._model, "graph", None) is None:
             return
 
         try:
