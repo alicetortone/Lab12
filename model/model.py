@@ -9,8 +9,8 @@ class Model:
         self._rotte = []   #gli archi
         self._diz_magazzini = {}
 
-        #self._best_path = []
-        #self._best_weight = -1
+        self.best_path = []
+        self.best_weight = float("inf")
 
     def build_weighted_graph(self, year: int):
         """
@@ -89,4 +89,23 @@ class Model:
         return minori, maggiori
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def get_shortest_path_recursive(self, soglia):
+        for nodo in self.graph.nodes():
+            ricorsione(nodo, [nodo], 0)
+
+        return self.best_path
+
+    def ricorsione(nodo, path, peso_totale):
+        if len(path) >= 3:
+            if peso_totale < self.best_weight:
+                self.best_weight = peso_totale
+                self.best_path = path.copy()
+
+        if peso_totale >= self.best_weight:
+            return
+
+        for vicino in self.graph.neighbors(nodo):
+            peso = self.graph[nodo][vicino]["weight"]
+
+            if peso > soglia and vicino not in path:
+                ricorsione(vicino, path + [vicino], peso_totale + peso)
