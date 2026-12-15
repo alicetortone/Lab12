@@ -89,23 +89,30 @@ class Model:
         return minori, maggiori
 
     """Implementare la parte di ricerca del cammino minimo"""
+
     def get_shortest_path_recursive(self, soglia):
         for nodo in self.graph.nodes():
-            ricorsione(nodo, [nodo], 0)
+            self.best_path, self.best_weight = self.ricorsione(nodo, [nodo], 0, soglia)
 
-        return self.best_path
+        return self.best_path, self.best_weight
 
-    def ricorsione(nodo, path, peso_totale):
-        if len(path) >= 3:
+    def ricorsione(self, nodo, path, peso_totale, soglia):
+        if len(path) > 2:
             if peso_totale < self.best_weight:
                 self.best_weight = peso_totale
                 self.best_path = path.copy()
 
         if peso_totale >= self.best_weight:
-            return
+            #concludo ricorsione tanto aggiungendo pesi sicuro non diminuisco il valore el peso totale (ho pesi positivi)
+            return None
 
         for vicino in self.graph.neighbors(nodo):
             peso = self.graph[nodo][vicino]["weight"]
 
             if peso > soglia and vicino not in path:
-                ricorsione(vicino, path + [vicino], peso_totale + peso)
+                path.append(vicino)
+                peso_totale += peso
+                self.ricorsione(vicino, path, peso_totale, soglia)
+
+        return self.best_path, self.best_weight
+

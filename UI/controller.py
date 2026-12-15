@@ -7,6 +7,7 @@ class Controller:
     def __init__(self, view: View, model: Model):
         self._view = view
         self._model = model
+        self._soglia = None
 
     def handle_grafo(self, e):
         """Callback per il pulsante 'Crea Grafo'."""
@@ -40,7 +41,7 @@ class Controller:
             return
 
         try:
-            soglia = float(self._view.txt_soglia.value)
+            self._soglia = float(self._view.txt_soglia.value)
         except ValueError:
             self._view.show_alert("Inserisci un numero valido per la soglia.")
             return
@@ -49,15 +50,29 @@ class Controller:
         if min_p is None:
             self._view.show_alert("Crea prima il grafo.")
             return
-        if soglia < min_p or soglia > max_p:
+        if self._soglia < min_p or self._soglia > max_p:
             self._view.show_alert(f"Soglia fuori range ({min_p:.2f}-{max_p:.2f})")
             return
 
-        minori, maggiori = self._model.count_edges_by_threshold(soglia)
+        minori, maggiori = self._model.count_edges_by_threshold(self._soglia)
         self._view.lista_visualizzazione_2.controls.clear()
-        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"Archi < {soglia}: {minori}, Archi > {soglia}: {maggiori}"))
+        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"Archi < {self._soglia}: {minori}, Archi > {self._soglia}: {maggiori}"))
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_cammino_minimo(self, e):
+        if getattr(self._model, "graph", None) is None:
+            return
+
+        if self._soglia is None:
+            self._view.show_alert("Inserisci un numero valido per la soglia.")
+            return
+
+        cammino_minimo, peso_minimo = self._model.get_shortest_path_recursive(self._soglia)
+
+        self._view.lista_visualizzazione_2.controls.clear()
+        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"Cammino minimo:"))
+        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"{cammino_minimo[0]} --> {cammino_minimo[-1]} [peso: {peso_minimo}]"))
+        self._view.page.update()
+
 
