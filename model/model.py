@@ -124,14 +124,11 @@ class Model:
         return self.best_path, self.best_weight
 
     def get_shortest_path_networkx(self, soglia):
-
         G = self.graph.copy()
-
         archi_da_rimuovere = []
 
         for u, v in G.edges():
             peso = G[u][v]["weight"]
-
             if peso <= soglia:
                 archi_da_rimuovere.append((u, v))
 
@@ -141,24 +138,17 @@ class Model:
         best_weight = float("inf")
 
         for nodo in G.nodes():
-
             vicini = list(G.neighbors(nodo))
 
             G2 = G.copy()
             G2.remove_node(nodo)
 
             for vicino in vicini:
-
                 peso = G[nodo][vicino]["weight"]
-
-                distanze, percorsi = nx.single_source_dijkstra(
-                    G2, vicino, weight="weight"
-                )
+                distanze, percorsi = nx.single_source_dijkstra(G2, vicino, weight="weight")
 
                 for destinazione in distanze:
-
                     if destinazione != vicino:
-
                         peso_totale = peso + distanze[destinazione]
 
                         if peso_totale < best_weight:

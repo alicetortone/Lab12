@@ -64,16 +64,33 @@ class Controller:
         if getattr(self._model, "graph", None) is None:
             return
 
-        if self._soglia is None:
+        try:
+            self._soglia = float(self._view.txt_soglia.value)
+        except ValueError:
             self._view.show_alert("Inserisci un numero valido per la soglia.")
             return
 
         cammino_minimo, peso_minimo = self._model.get_shortest_path_recursive(self._soglia)
+        cammino_minimo_2, peso_minimo_2 = self._model.get_shortest_path_networkx(self._soglia)
 
         self._view.lista_visualizzazione_3.controls.clear()
         self._view.lista_visualizzazione_3.controls.append(ft.Text(f"Cammino minimo:"))
-        for i in range(len(cammino_minimo)):
-            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{cammino_minimo[i]} --> {cammino_minimo[i+1]} [peso: {peso_minimo}]"))
+
+        if len(cammino_minimo) == 0:
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text("Nessun cammino valido trovato.")
+            )
+        else:
+            for i in range(len(cammino_minimo) - 1):
+                nodo1 = cammino_minimo[i]
+                nodo2 = cammino_minimo[i + 1]
+
+                peso = self._model.graph[nodo1][nodo2]["weight"]
+
+                self._view.lista_visualizzazione_3.controls.append(
+                    ft.Text(f"[{nodo1.id}] {nodo1.name} -> [{nodo2.id}] {nodo2.name} [peso: {peso:.2f}]")
+                )
+
         self._view.page.update()
 
 
