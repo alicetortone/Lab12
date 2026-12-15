@@ -3,7 +3,7 @@ from dataclasses import dataclass
 @dataclass
 class Rotta:
     id_1 : int
-    id_2 : str
+    id_2 : int
     distance : float
     tipo : str
 

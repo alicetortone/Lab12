@@ -70,9 +70,9 @@ class Controller:
 
         cammino_minimo, peso_minimo = self._model.get_shortest_path_recursive(self._soglia)
 
-        self._view.lista_visualizzazione_2.controls.clear()
-        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"Cammino minimo:"))
-        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"{cammino_minimo[0]} --> {cammino_minimo[-1]} [peso: {peso_minimo}]"))
+        self._view.lista_visualizzazione_3.controls.clear()
+        self._view.lista_visualizzazione_3.controls.append(ft.Text(f"Cammino minimo:"))
+        self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{cammino_minimo[0]} --> {cammino_minimo[-1]} [peso: {peso_minimo}]"))
         self._view.page.update()
 
 

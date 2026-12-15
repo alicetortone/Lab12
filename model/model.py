@@ -62,6 +62,9 @@ class Model:
             peso = self.graph[u][v]["weight"]
             pesi.append(peso)
 
+        if len(pesi) == 0:
+            return None, None
+
         max_peso = max(pesi)
         min_peso = min(pesi)
 
@@ -91,8 +94,11 @@ class Model:
     """Implementare la parte di ricerca del cammino minimo"""
 
     def get_shortest_path_recursive(self, soglia):
+        self.best_path = []
+        self.best_weight = float("inf")
+
         for nodo in self.graph.nodes():
-            self.best_path, self.best_weight = self.ricorsione(nodo, [nodo], 0, soglia)
+            self.ricorsione(nodo, [nodo], 0, soglia)
 
         return self.best_path, self.best_weight
 
@@ -104,7 +110,7 @@ class Model:
 
         if peso_totale >= self.best_weight:
             #concludo ricorsione tanto aggiungendo pesi sicuro non diminuisco il valore el peso totale (ho pesi positivi)
-            return None
+            return
 
         for vicino in self.graph.neighbors(nodo):
             peso = self.graph[nodo][vicino]["weight"]
@@ -113,6 +119,54 @@ class Model:
                 path.append(vicino)
                 peso_totale += peso
                 self.ricorsione(vicino, path, peso_totale, soglia)
+                path.pop()
 
         return self.best_path, self.best_weight
+
+    def get_shortest_path_networkx(self, soglia):
+
+        G = self.graph.copy()
+
+        archi_da_rimuovere = []
+
+        for u, v in G.edges():
+            peso = G[u][v]["weight"]
+
+            if peso <= soglia:
+                archi_da_rimuovere.append((u, v))
+
+        G.remove_edges_from(archi_da_rimuovere)
+
+        best_path = []
+        best_weight = float("inf")
+
+        for nodo in G.nodes():
+
+            vicini = list(G.neighbors(nodo))
+
+            G2 = G.copy()
+            G2.remove_node(nodo)
+
+            for vicino in vicini:
+
+                peso = G[nodo][vicino]["weight"]
+
+                distanze, percorsi = nx.single_source_dijkstra(
+                    G2, vicino, weight="weight"
+                )
+
+                for destinazione in distanze:
+
+                    if destinazione != vicino:
+
+                        peso_totale = peso + distanze[destinazione]
+
+                        if peso_totale < best_weight:
+                            best_weight = peso_totale
+                            best_path = [nodo] + percorsi[destinazione]
+
+        if len(best_path) == 0:
+            return [], None
+
+        return best_path, best_weight
 
