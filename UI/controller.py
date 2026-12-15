@@ -72,7 +72,8 @@ class Controller:
 
         self._view.lista_visualizzazione_3.controls.clear()
         self._view.lista_visualizzazione_3.controls.append(ft.Text(f"Cammino minimo:"))
-        self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{cammino_minimo[0]} --> {cammino_minimo[-1]} [peso: {peso_minimo}]"))
+        for i in range(len(cammino_minimo)):
+            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{cammino_minimo[i]} --> {cammino_minimo[i+1]} [peso: {peso_minimo}]"))
         self._view.page.update()
 
 
